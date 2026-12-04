@@ -1,7 +1,6 @@
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
 
-// Multi-page build: every HTML page must be listed or it won't exist in dist/
 const page = (file) => fileURLToPath(new URL(file, import.meta.url));
 
 export default defineConfig({

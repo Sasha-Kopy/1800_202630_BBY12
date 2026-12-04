@@ -80,26 +80,36 @@ Amounts are stored in dollars but added and compared in whole cents (see `src/mo
 ```
 pacemoney/
 ├── src/
-│   ├── authentication.js   (Firebase Auth helpers and error messages)
-│   ├── dashboard.js        (add, list, and delete expenses)
-│   ├── firebaseConfig.js   (Firebase setup: auth and db)
-│   ├── home.js             (today's budget status card)
-│   ├── login.js
-│   ├── main.js             (home page: login state and logout)
-│   ├── money.js            (cents and local-date helpers)
-│   ├── settings.js         (daily limit and savings goal)
-│   └── signup.js
-├── images/
+│   ├── authentication.js    (Firebase Auth helpers and error messages)
+│   ├── confirmDelete.js     (delete confirmation prompt)
+│   ├── dashboard.js         (add, list, and delete expenses)
+│   ├── firebaseConfig.js    (Firebase setup: auth and db)
+│   ├── home.js              (today's budget status card)
+│   ├── login.js             (login page logic)
+│   ├── main.js              (landing page: login state and logout)
+│   ├── money.js             (cents and local-date helpers)
+│   ├── Savings.js           (savings page logic)
+│   ├── Savingsprogress.js   (savings goal progress)
+│   ├── settings.js          (daily limit and savings goal)
+│   ├── signup.js            (signup page logic)
+│   ├── streak.js            (streak tracking)
+│   └── theme.js             (theme handling)
+├── styles/                  (CSS files)
+├── images/                  (project images)
 ├── dashboard.html
+├── home.html
 ├── index.html
 ├── login.html
+├── Savings.html
 ├── settings.html
 ├── signup.html
+├── .firebaserc
+├── .gitignore
 ├── firebase.json
-├── firestore.rules
 ├── package.json
+├── package-lock.json
 ├── vite.config.js
-├── README.md
+└── README.md
 ```
 
 ---
@@ -123,18 +133,13 @@ pacemoney/
 
 ## Limitations and Future Work
 ### Limitations
-
-- The Savings and Budget pages are not built yet (they appear disabled in the navigation).
-- Expenses have no categories, and a day's total is the only summary.
+- Chaning the money symbol doesnt change it anywhere aside settings.
 - Accessibility features can be further improved.
 
 ### Future Work
 
-- Savings page showing progress toward the savings goal.
-- Budget page with monthly budgets based on income and fixed monthly expenses (rent, groceries).
-- Charts of spending over time.
+- Make the no spend streak a tile based system.
 - Expense categories, plus editing existing expenses.
-- Dark mode for better usability in low-light conditions.
 
 ---
 

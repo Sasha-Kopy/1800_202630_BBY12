@@ -1,5 +1,5 @@
 // Profile & Settings. Everything is stored in users/{uid}: displayName, city, currency, photoData,
-// monthlyBudget, monthlySavingsTarget, overspendAlert, sharedBudget. The Budget page (home.js) and
+// monthlyBudget, monthlySavingsTarget. The Budget page (home.js) and
 // the Home progress bar (Savingsprogress.js) read the budget and savings target from here.
 import { db } from "./firebaseConfig.js";
 import { requireUser, logOut } from "./authentication.js";
@@ -54,8 +54,6 @@ function fillProfile() {
 function fillPrefs() {
   $("monthlyBudgetInput").value = data.monthlyBudget ?? "";
   $("savingsTargetInput").value = data.monthlySavingsTarget ?? "";
-  $("overspendAlertSwitch").checked = data.overspendAlert !== false; // on unless turned off
-  $("sharedBudgetSwitch").checked = data.sharedBudget === true;
 }
 
 // merge: true keeps every other field on the document
@@ -141,8 +139,6 @@ $("budgetPrefsForm").addEventListener("submit", async (e) => {
     await persist({
       monthlyBudget: toCents($("monthlyBudgetInput").value) / 100, // whole cents, never 12.3500000001
       monthlySavingsTarget: toCents($("savingsTargetInput").value) / 100,
-      overspendAlert: $("overspendAlertSwitch").checked,
-      sharedBudget: $("sharedBudgetSwitch").checked,
     });
     fillPrefs();
     notify("Preferences updated.");
